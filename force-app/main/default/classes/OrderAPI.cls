@@ -47,6 +47,7 @@ public with sharing class OrderAPI {
                         response.memberPhone = apiResponse.data.member_phone;
                         response.memberName = apiResponse.data.member_name;
                         response.leads = apiResponse.data.leads;
+                        response.deals = apiResponse.data.deals;
                     }
                 } else {
                     response.success = false;
@@ -84,6 +85,7 @@ public with sharing class OrderAPI {
         @InvocableVariable public String memberName;
 
         @InvocableVariable public List<LeadOrder> leads;
+        @InvocableVariable public List<LeadOrder> deals;
 
         @InvocableVariable public String rawBody;
     }
@@ -100,6 +102,7 @@ public with sharing class OrderAPI {
         public String member_phone;
         public String member_name;
         public List<LeadOrder> leads;
+        public List<LeadOrder> deals;
     }
 
     public class LeadOrder {

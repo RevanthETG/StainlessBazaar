@@ -70,10 +70,10 @@ public with sharing class LeadCheckService {
                 Http http = new Http();
                 HttpRequest req = new HttpRequest();
 
-                req.setEndpoint('https://stagingevolveapi.stainlessbazaar.com/sales-force/whatsapp_lead_check_stock_fetch_price');
+                req.setEndpoint('callout:StainlessBazaar/sales-force/whatsapp_lead_check_stock_fetch_price');
                 req.setMethod('POST');
                 req.setHeader('Content-Type', 'application/json');
-                req.setHeader('x-access-token', 'SBZ-SECURE-KEY-8eab41d0-51ce-4f1b-a6d2-f93f1c3e5b7f');
+                req.setTimeout(20000);
                 req.setBody(jsonBody);
 
                 HttpResponse res = http.send(req);
@@ -90,6 +90,9 @@ public with sharing class LeadCheckService {
                         response.stockAvailable = apiResponse.data.stock_availability;
                         response.minOfferPrice = apiResponse.data.min_offer_price;
                         response.priceToUser = apiResponse.data.price_to_user;
+                        response.city = apiResponse.data.city;
+                        response.state = apiResponse.data.state;
+                        response.message = apiResponse.data.message;
 
                         if (apiResponse.data.lead != null) {
                             response.leadId = apiResponse.data.lead.id;
@@ -193,6 +196,9 @@ public with sharing class LeadCheckService {
         public String stock_availability;
         public Decimal min_offer_price;
         public Decimal price_to_user;
+        public String city;
+        public String state;
+        public String message;
         public LeadData lead;
     }
 
@@ -252,6 +258,9 @@ public with sharing class LeadCheckService {
         @InvocableVariable public String stockAvailable;
         @InvocableVariable public Decimal minOfferPrice;
         @InvocableVariable public Decimal priceToUser;
+        @InvocableVariable public String city;
+        @InvocableVariable public String state;
+        @InvocableVariable public String message;
         @InvocableVariable public String leadId;
         @InvocableVariable public String leadType;
         @InvocableVariable public String leadStatus;

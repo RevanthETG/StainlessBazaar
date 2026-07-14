@@ -103,6 +103,9 @@ public with sharing class Lead_Check_New_User {
                         response.stockAvailable = apiResponse.data.stock_availability;
                         response.minOfferPrice = apiResponse.data.min_offer_price;
                         response.priceToUser = apiResponse.data.price_to_user;
+                        response.city = apiResponse.data.city;
+                        response.state = apiResponse.data.state;
+                        response.message = apiResponse.data.message;
 
                         if (apiResponse.data.lead != null) {
                             response.leadId = apiResponse.data.lead.id;
@@ -212,6 +215,9 @@ public with sharing class Lead_Check_New_User {
         public String stock_availability;
         public Decimal min_offer_price;
         public Decimal price_to_user;
+        public String city;
+        public String state;
+        public String message;
         public LeadData lead;
     }
 
@@ -272,6 +278,9 @@ public with sharing class Lead_Check_New_User {
         @InvocableVariable public String stockAvailable;
         @InvocableVariable public Decimal minOfferPrice;
         @InvocableVariable public Decimal priceToUser;
+        @InvocableVariable public String city;
+        @InvocableVariable public String state;
+        @InvocableVariable public String message;
         @InvocableVariable public String leadId;
         @InvocableVariable public String leadType;
         @InvocableVariable public String leadStatus;
